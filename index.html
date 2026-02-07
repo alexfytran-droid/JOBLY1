@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Jobly1 - İş, Sosial & Alış-veriş</title>
+    <script src="https://accounts.google.com/gsi/client" async defer></script>
+    <style>
+        :root {
+            --bg: #0b0b0b;
+            --card-bg: #1a1a1a;
+            --primary: #2ecc71; /* Yaşıl */
+            --text: #ffffff;
+            --gray: #888;
+        }
+
+        body {
+            font-family: 'Segoe UI', sans-serif;
+            background-color: var(--bg);
+            color: var(--text);
+            margin: 0;
+            padding-bottom: 80px;
+        }
+
+        /* Header */
+        .header {
+            padding: 20px;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--primary);
+        }
+
+        .logo { font-size: 24px; font-weight: bold; color: var(--primary); }
+
+        /* Google Login Button (Simulyasiya) */
+        .google-btn {
+            background: white;
+            color: black;
+            padding: 8px 15px;
+            border-radius: 5px;
+            font-size: 14px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        /* Naviqasiya */
+        .nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            background: var(--card-bg);
+            display: flex;
+            justify-content: space-around;
+            padding: 15px 0;
+            border-top: 1px solid #333;
+        }
+
+        .nav-item { color: var(--gray); cursor: pointer; text-align: center; font-size: 12px; }
+        .nav-item.active { color: var(--primary); }
+
+        /* Səhifə Məzmunu */
+        .page { display: none; padding: 20px; }
+        .active-page { display: block; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            margin-bottom: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        /* Mini Temu Dizaynı */
+        .product-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; }
+        .product-card {
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            text-align: center;
+            padding-bottom: 10px;
+        }
+        .product-img { width: 100%; height: 120px; background: #333; margin-bottom: 10px; }
+        .price { color: var(--primary); font-weight: bold; }
+
+        input, textarea {
+            width: 100%;
+            padding: 10px;
+            margin: 10px 0;
+            background: #222;
+            border: 1px solid #444;
+            color: white;
+            border-radius: 5px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: black;
+            border: none;
+            padding: 12px;
+            width: 100%;
+            border-radius: 8px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .secure-badge {
+            font-size: 10px;
+            color: var(--primary);
+            text-align: center;
+            margin-top: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="header">
+    <div class="logo">JOBLY1</div>
+    <div id="g_id_onload" data-client_id="YOUR_GOOGLE_ID" data-auto_prompt="false"></div>
+    <div class="google-btn">Google ilə Giriş</div>
+</div>
+
+<div id="jobs" class="page active-page">
+    <h2 style="color: var(--primary);">💼 İş Portalı</h2>
+    <div class="card">
+        <h3>+ Yeni İş Elanı Yerləşdir</h3>
+        <input type="text" placeholder="İşin adı...">
+        <textarea placeholder="Tələblər və maaş..."></textarea>
+        <button class="btn">Pulsuz Elan Ver</button>
+    </div>
+    <div class="card">
+        <span style="color:var(--primary)">Aktiv Elan</span>
+        <h3>Logistika Meneceri</h3>
+        <p>Şirkət: Amazon Partners</p>
+        <button class="btn">Müraciət Et</button>
+    </div>
+</div>
+
+<div id="social" class="page">
+    <h2 style="color: var(--primary);">💬 Sosial Divar</h2>
+    <div class="card">
+        <textarea placeholder="Nə düşünürsünüz? Müzakirəyə başlayın..."></textarea>
+        <button class="btn">Paylaş</button>
+    </div>
+    <div class="card">
+        <p><strong>@sahibkar_elvin:</strong> Bu gün Jobly1 vasitəsilə ilk işçimi tapdım! Çox sürətlidir.</p>
+    </div>
+</div>
+
+<div id="shop" class="page">
+    <h2 style="color: var(--primary);">🛍️ Jobly Market (Temu Style)</h2>
+    <div class="product-grid">
+        <div class="product-card">
+            <div class="product-img">📦</div>
+            <p>Smart Saat</p>
+            <p class="price">0.00 AZN (Hədiyyə)</p>
+            <button class="btn" style="font-size: 10px;">Sifariş</button>
+        </div>
+        <div class="product-card">
+            <div class="product-img">🎧</div>
+            <p>Qulaqlıq</p>
+            <p class="price">5.50 AZN</p>
+            <button class="btn" style="font-size: 10px;">Sifariş</button>
+        </div>
+    </div>
+</div>
+
+<p class="secure-badge">🛡️ 100% Təhlükəsiz Məlumat Qorunması Aktivdir</p>
+
+<div class="nav">
+    <div class="nav-item active" onclick="showPage('jobs', this)">💼 İşlər</div>
+    <div class="nav-item" onclick="showPage('social', this)">💬 Sosial</div>
+    <div class="nav-item" onclick="showPage('shop', this)">🛍️ Market</div>
+</div>
+
+<script>
+    function showPage(pageId, element) {
+        document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+        document.getElementById(pageId).classList.add('active-page');
+        
+        document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+        element.classList.add('active');
+    }
+</script>
+
+</body>
+</html>
